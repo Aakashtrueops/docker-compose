@@ -1,0 +1,19 @@
+services:
+
+  haproxy:
+    build:
+      context: ./haproxy
+      dockerfile: Dockerfile
+    container_name: challenge-haproxy
+    ports:
+      - "80:80"
+    depends_on:
+      - telegraf
+
+  telegraf:
+    build:
+      context: ./telegraf
+      dockerfile: Dockerfile
+    container_name: challenge-telegraf
+    expose:
+      - "9273"
